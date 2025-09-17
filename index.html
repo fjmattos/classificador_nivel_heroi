@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Classificador de Nível de Herói</title>
+</head>
+<body>
+    <h2>Classificador de Nível de Herói</h2>
+    <form id="form-heroi" onsubmit="classificarHeroi(event)">
+        <label for="nome">Nome do Herói:</label>
+        <input type="text" id="nome" required><br><br>
+        <label for="xp">XP do Herói:</label>
+        <input type="number" id="xp" required><br><br>
+        <button type="submit">Classificar</button>
+    </form>
+    <p id="resultado"></p>
+
+    <script>
+        function classificarHeroi(event) {
+            event.preventDefault(); // Evita recarregar a página
+
+            let nomeHeroi = document.getElementById('nome').value;
+            let xp = Number(document.getElementById('xp').value);
+            let nivel = "";
+
+            if (xp < 1000) {
+                nivel = "Ferro";
+            } else if (xp >= 1001 && xp <= 2000) {
+                nivel = "Bronze";
+            } else if (xp >= 2001 && xp <= 5000) {
+                nivel = "Prata";
+            } else if (xp >= 5001 && xp <= 7000) {
+                nivel = "Ouro";
+            } else if (xp >= 7001 && xp <= 8000) {
+                nivel = "Platina";
+            } else if (xp >= 8001 && xp <= 9000) {
+                nivel = "Ascendente";
+            } else if (xp >= 9001 && xp <= 10000) {
+                nivel = "Imortal";
+            } else if (xp >= 10001) {
+                nivel = "Radiante";
+            }
+
+            document.getElementById('resultado').textContent =
+                `O Herói de nome ${nomeHeroi} está no nível de ${nivel}`;
+        }
+    </script>
+</body>
+</html>
